@@ -26,6 +26,16 @@ pub struct Vault {
     pub quote_mint: Pubkey,
     /// Хранилище второго токена, owner = vault_authority
     pub quote_vault: Pubkey,
+    // ---- неделя 13: позиция в CLMM ----
+    /// Открыта ли сейчас позиция (пока открыта — депозит и вывод запрещены)
+    pub position_open: bool,
+    /// Mint NFT текущей позиции (владелец NFT — vault_authority)
+    pub position_nft_mint: Pubkey,
+    pub tick_lower: i32,
+    pub tick_upper: i32,
+    /// Сколько комиссий vault собрал за всё время (token0 / token1 пула)
+    pub fees_collected_0: u64,
+    pub fees_collected_1: u64,
 }
 
 /// Карточка пользователя. Адрес = PDA(["user", vault, owner]),

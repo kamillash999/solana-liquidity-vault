@@ -51,6 +51,8 @@ pub struct Withdraw<'info> {
 
 pub fn handler(ctx: Context<Withdraw>, shares: u64) -> Result<()> {
     require!(shares > 0, VaultError::ZeroAmount);
+    // неделя 13: упрощение учебной версии — вывод только когда позиция закрыта
+    require!(!ctx.accounts.vault.position_open, VaultError::PositionOpen);
     let user_shares = ctx.accounts.user_share_account.amount;
     require!(shares <= user_shares, VaultError::InsufficientShares);
 

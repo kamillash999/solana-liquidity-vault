@@ -41,7 +41,28 @@ export async function send(
   return { sig, err: res.value.err };
 }
 
-/** Симулирует и возвращает баланс token-аккаунта ПОСЛЕ транзакции. */
+/** Симулирует и возвращает балансы token-аккаунтов ПОСЛЕ транзакции. */
+export async function simulateTokenBalances(
+  conn: Connection,
+  payer: Keypair,
+  ixs: TransactionInstruction[],
+  tokenAccounts: PublicKey[],
+  signers: Keypair[] = [],
+) {
+  const tx = await build(conn, payer, ixs, signers);
+  const sim = await conn.simulateTransaction(tx, {
+    sigVerify: false,
+    replaceRecentBlockhash: true,
+    accounts: { encoding: "base64", addresses: tokenAccounts.map((a) => a.toBase58()) },
+  });
+  if (sim.value.err) {
+    console.error(sim.value.logs?.join("\n"));
+    throw new Error("Симуляция не прошла: " + JSON.stringify(sim.value.err));
+  }
+  // SPL token account: amount (u64 LE) по смещению 64
+  return sim.value.accounts!.map((a: any) => Buffer.from(a.data[0], "base64").readBigUInt64LE(64));
+}
+
 export async function simulateTokenBalance(
   conn: Connection,
   payer: Keypair,
@@ -49,16 +70,5 @@ export async function simulateTokenBalance(
   tokenAccount: PublicKey,
   signers: Keypair[] = [],
 ) {
-  const tx = await build(conn, payer, ixs, signers);
-  const sim = await conn.simulateTransaction(tx, {
-    sigVerify: false,
-    replaceRecentBlockhash: true,
-    accounts: { encoding: "base64", addresses: [tokenAccount.toBase58()] },
-  });
-  if (sim.value.err) {
-    console.error(sim.value.logs?.join("\n"));
-    throw new Error("Симуляция не прошла: " + JSON.stringify(sim.value.err));
-  }
-  const data = Buffer.from((sim.value.accounts![0] as any).data[0], "base64");
-  return data.readBigUInt64LE(64); // SPL token account: amount по смещению 64
+  return (await simulateTokenBalances(conn, payer, ixs, [tokenAccount], signers))[0];
 }

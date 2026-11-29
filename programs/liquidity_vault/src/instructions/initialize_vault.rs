@@ -69,6 +69,12 @@ pub fn handler(ctx: Context<InitializeVault>) -> Result<()> {
     vault.pool = Pubkey::default();
     vault.quote_mint = Pubkey::default();
     vault.quote_vault = Pubkey::default();
+    vault.position_open = false;
+    vault.position_nft_mint = Pubkey::default();
+    vault.tick_lower = 0;
+    vault.tick_upper = 0;
+    vault.fees_collected_0 = 0;
+    vault.fees_collected_1 = 0;
 
     emit!(VaultInitialized {
         vault: vault.key(),

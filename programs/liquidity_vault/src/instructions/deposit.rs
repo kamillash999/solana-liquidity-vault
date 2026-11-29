@@ -66,6 +66,8 @@ pub struct Deposit<'info> {
 pub fn handler(ctx: Context<Deposit>, amount: u64) -> Result<()> {
     // 0) запрещаем вносить ноль
     require!(amount > 0, VaultError::ZeroAmount);
+    // неделя 13: пока средства в позиции CLMM, стоимость доли не посчитать по хранилищу
+    require!(!ctx.accounts.vault.position_open, VaultError::PositionOpen);
 
     // 1) считаем, сколько share положено (до перевода!)
     let total_assets = ctx.accounts.base_vault.amount;

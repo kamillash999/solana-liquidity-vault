@@ -4,6 +4,7 @@
 //! Неделя 9: депозит и share-токены.
 //! Неделя 10: CPI и вывод.
 //! Неделя 12: второе хранилище и swap через Raydium CLMM.
+//! Неделя 13: позиция в CLMM — открыть, собрать комиссии, закрыть.
 use anchor_lang::prelude::*;
 
 pub mod constants;
@@ -55,5 +56,47 @@ pub mod liquidity_vault {
         base_to_quote: bool,
     ) -> Result<()> {
         instructions::swap::handler(ctx, amount_in, minimum_amount_out, base_to_quote)
+    }
+
+    /// Неделя 13: открыть позицию в CLMM-пуле от имени vault
+    #[allow(clippy::too_many_arguments)]
+    pub fn open_position<'info>(
+        ctx: Context<'_, '_, '_, 'info, OpenPosition<'info>>,
+        tick_lower_index: i32,
+        tick_upper_index: i32,
+        tick_array_lower_start_index: i32,
+        tick_array_upper_start_index: i32,
+        liquidity: u128,
+        amount_0_max: u64,
+        amount_1_max: u64,
+        sol_topup: u64,
+    ) -> Result<()> {
+        instructions::position::open_handler(
+            ctx,
+            tick_lower_index,
+            tick_upper_index,
+            tick_array_lower_start_index,
+            tick_array_upper_start_index,
+            liquidity,
+            amount_0_max,
+            amount_1_max,
+            sol_topup,
+        )
+    }
+
+    /// Неделя 13: забрать накопленные комиссии позиции
+    pub fn collect_fees<'info>(
+        ctx: Context<'_, '_, '_, 'info, ManagePosition<'info>>,
+    ) -> Result<()> {
+        instructions::position::collect_handler(ctx)
+    }
+
+    /// Неделя 13: вывести всю ликвидность и закрыть позицию
+    pub fn close_position<'info>(
+        ctx: Context<'_, '_, '_, 'info, ManagePosition<'info>>,
+        amount_0_min: u64,
+        amount_1_min: u64,
+    ) -> Result<()> {
+        instructions::position::close_handler(ctx, amount_0_min, amount_1_min)
     }
 }

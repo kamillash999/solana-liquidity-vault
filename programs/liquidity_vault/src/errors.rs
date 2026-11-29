@@ -20,4 +20,14 @@ pub enum VaultError {
     SlippageExceeded,
     #[msg("Это не тот пул Raydium (владелец или токены не совпадают)")]
     InvalidPool,
+    #[msg("Позиция уже открыта")]
+    PositionAlreadyOpen,
+    #[msg("Нет открытой позиции")]
+    NoOpenPosition,
+    #[msg("Пока средства в позиции, депозит и вывод недоступны — админ должен закрыть позицию")]
+    PositionOpen,
+    #[msg("Нижняя граница диапазона должна быть меньше верхней")]
+    InvalidRange,
+    #[msg("Переданы не те хранилища vault")]
+    WrongVaultAccounts,
 }
