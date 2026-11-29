@@ -16,6 +16,7 @@ Vault — программа на Solana, которая принимает то
 | 12 | Swap через Raydium | [отчёт](weeks/12-raydium-swap/REPORT.md) |
 | 13 | Позиция в CLMM-пуле | [отчёт](weeks/13-clmm-position/REPORT.md) |
 | 14 | Capstone build week | [отчёт](weeks/14-capstone/REPORT.md) |
+| 15 | Demo Day · РК2 | [отчёт](weeks/15-demo-day/REPORT.md) |
 
 ## Инструкции программы
 | Инструкция | Кто вызывает | Что делает | Неделя |
