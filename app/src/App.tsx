@@ -5,7 +5,7 @@ import {
   BASE_MINT, D, P, State, closePosition, collectFees, deposit, explorerAddr, explorerTx, getProgram,
   loadState, openCard, openPosition, swap, withdraw,
 } from "./chain";
-import { tickToPrice } from "../../scripts/raydium";
+import { tickToPrice } from "./shared/raydium";
 
 type Status = { kind: "idle" | "pending" | "ok" | "err"; text: string; sig?: string };
 

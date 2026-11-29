@@ -9,7 +9,6 @@
   },
   "dependencies": {
     "@anchor-lang/core": "^1.0.2",
-    "@raydium-io/raydium-sdk-v2": "latest",
     "@solana/spl-token": "^0.4.9",
     "@solana/wallet-adapter-base": "^0.9.23",
     "@solana/wallet-adapter-react": "^0.15.35",

@@ -1,0 +1,121 @@
+{
+  "baseMint": "AFV9fNrqAKErQpgoHs91VM9mNEk1WLqd6mYnv6Wjy4N5",
+  "baseDecimals": 6,
+  "programId": "Cvve5kVMmgscBkfXZWUj41eTnXkgnZaFADGRcHkE2bws",
+  "admin": "42NuXNfekJmGG32n6vLYeDkbQ4hskkne21KKmYCa5pSi",
+  "vault": "7WZJh9WHgwpbJ7sujuJm2gZbF79UgZvaybw2AhchEDP",
+  "vaultAuthority": "2zJRTP6up8uYJSSFFWs5wJLY5aREVtnWP37RwJ73776V",
+  "shareMint": "38XgqgiiKVVVSxn2j2hTPymJt1Hr8tPH8Hm7xsyBJWXr",
+  "baseVault": "4E3MEp48qHSo2Nx1AKU24XD4mRGPJDCgq8uaA7YzNaWe",
+  "txs": {
+    "initialize_vault": "https://explorer.solana.com/tx/2Pv6QqRHb8HFDPGhepw2mCa5GsWmtN4ZpaD2FTPGozfCcFkWtNb7LHwLVyc9vLtptNjhg44rvspZeiMBp15b2nie?cluster=devnet",
+    "open_user_card_42Nu": "https://explorer.solana.com/tx/9TebdFmX7R5E2w4Ae4FnypW6ze2ZBf4DphQj3f3xJbUkfoxECKhaJhDHLUVHr4PyroerhAfXATfiXue3i4diatG?cluster=devnet",
+    "deposit_42Nu_1795982070615": "https://explorer.solana.com/tx/4je4weXNbL8iRASW9xcAShY68rLXtkGXnwYG2ay2gtfswkHhukfWubgm4WWHPqHG6j5g3gdMgCEPfz9sscex5wsr?cluster=devnet",
+    "withdraw_1795982076344": "https://explorer.solana.com/tx/vAhgsXzhgGRaoNBXDThRLNg6YmQwthULdyJMtMKVJfH3yMcm8Db4sDeUs8fHdYvuPCkrSdwKrjB8Cxn9DFrKr7d?cluster=devnet",
+    "manual_open_position": "https://explorer.solana.com/tx/4YBP9fDyWziS9kvtLeyGC9YsdRHgkGdmEKdLNJ9bhp4f9s7ndi4xEgVFDcSbgGSDn9KYANaEuxWRC4Hv8RhQBhDh?cluster=devnet",
+    "initialize_vault_pool_token": "https://explorer.solana.com/tx/2gqLA5Wf9ZxJP6S2wToyFevDgwST1VWtzAbmsNYKQcvhSR6FN9f7kZYXSYPAN5Hez76NLjxzetELLNwQ6KhmYcM3?cluster=devnet",
+    "init_strategy": "https://explorer.solana.com/tx/2xQFgZsdqFoCGBZ962RrMT7ZMTcpmtAXexDQVgA83r63uPnbEkhMCP5bUzEHNRFEBkTAD4btfS1VPbcwjg2P4fwx?cluster=devnet",
+    "deposit_pool_token": "https://explorer.solana.com/tx/2hVac5QfPm1D9pSurUxxaDkzKZp2CybHkz3pZGK2CWX5uDYbbmigiq9iXy7gNoBHytWKEMajvFgaGCWLrW3WvtpP?cluster=devnet",
+    "swap_base_to_quote_1795982702639": "https://explorer.solana.com/tx/uEfJ6XFf1YuUnqpDLJ23TpZ4BVkko5V5uJjBkZUcMDr7A2guoMuAK5EGqctH98PKcnp63RBFU24X3Ct4u3Svncg?cluster=devnet",
+    "open_position_1795982708741": "https://explorer.solana.com/tx/4hiFFmnuF2xxQuPJyFncacZxZw8CmanS2cBxbdBAwvhXvkzRPixjYW3GD1P56D2Uy6peF2PKXzTbgFqNFfg1JLpm?cluster=devnet",
+    "collect_fees_1795982731972": "https://explorer.solana.com/tx/3QBJzjT34eop9ZWG87uCZEwkZ3dpxXpEfg6owdnYTZH5baq33E1HhQQVF4M5Z9EBQ6oKPwsp6WcmLbXtJHJQxbw?cluster=devnet",
+    "close_position_1795982735388": "https://explorer.solana.com/tx/5Vrs37hsc3qq4z5yjL3aQkcc64riutJVYgzt7QJ3TMHASwnirSkns6MfWtBBQnd9mnXZH4pboLqUj9aSf9Ws2rHS?cluster=devnet",
+    "open_position_1795982738754": "https://explorer.solana.com/tx/4MMBc1r1PMgG4ciwqcgDtNRAxDPFVT5H3BnJYtHTPQ4bVVcTnZhoZsvRn3K6aYHTH99XpYcVg1bVZRxqa7b9ypXf?cluster=devnet",
+    "collect_fees_1795982817607": "https://explorer.solana.com/tx/4M3QuWryYkcDGWUVQSVcg9vDJHU7Xo5yGFk4hjk1SkfnFFbviTszKPv1NMCUmHivAXgLYoBX7N9WwFxoN5vbm6S6?cluster=devnet",
+    "close_position_1795982821048": "https://explorer.solana.com/tx/3zEEi8RcTAVd64QJMRqwi3oedqcuWUWN1CxLGLVwgXj6P5Ds6M4FD8j9mosrKpX5kpiLRkWQWLo5DMLcXUtYCqJX?cluster=devnet",
+    "open_position_1795982824498": "https://explorer.solana.com/tx/2aVHsQK3dTQ6e4hAhEMDbLFR4PCzKkps15xyj6yiWwYbFnzCGwiaGL7vUsBmpmJQVPrqB6keFc2wY1RkNJMQNEAo?cluster=devnet",
+    "trader_push_B": "https://explorer.solana.com/tx/J8GzbooodzVydTBVHQqyop2GHzN2dfTELCwnB1S3YPwjLeGdZfofqeXv5mEZTptp7bSZpauy8VFLTiQQ2oRBVGe?cluster=devnet",
+    "close_position_1795982833501": "https://explorer.solana.com/tx/3J5wXpG9cfPAipP5YZTL9T8EFzf92h7qvB8ypjp9fo81RVDqCuia13cG8GGZwr89rGJu1u55c7aduC6gzzmUZscT?cluster=devnet",
+    "open_position_1795982836472": "https://explorer.solana.com/tx/pcTG4s49GwijyT3iRiJ4omJLCvb6Z99tCzrdLotsCFLfjzDNZvBS78qQrf1peRqqZAA4g2y87wJFp4sgufRNLZG?cluster=devnet",
+    "close_position_1795982841291": "https://explorer.solana.com/tx/4eeJB24AyNSxk7EVjAV4w1UgBQ6tqLQp1LBRrR7RKYzmKTFn1Y91vBf7j5ziuthYoBAtn9n28pE3gW4VTxbUsyX?cluster=devnet",
+    "create_pool": "https://explorer.solana.com/tx/S5B7JyK1T51CvvLXnHwqXyhLLKaPGvxne2BYeW4bJipqF8AhbRx326LwKTZGDt62v7kW5XwocmmCRp4TGAGbRqi?cluster=devnet",
+    "swap_rejected_slippage": "https://explorer.solana.com/tx/5ssMKwjbTq8qpctxci2rXGbsw4pF8vQNVVsyWmSQLsUz4EVMgUg6Z9yunNpKgTkjUa1nYy7i4Qz4NQ44LjUnafpo?cluster=devnet"
+  },
+  "tokenA": "AFV9fNrqAKErQpgoHs91VM9mNEk1WLqd6mYnv6Wjy4N5",
+  "tokenB": "EQcH7G8s5qZ8zmch86odjYoTa4GnW5TgQtisMMXg9AsL",
+  "tokenDecimals": 6,
+  "pool": "ELxQ5S6EZMw2GkSfCCwgGN31k6BpP3uA4qft9RgePfXU",
+  "poolAmmConfig": "FZdkW5jiYsjTnCVqFqPrxrQisQkCYrohd7ArZhoKnM8q",
+  "poolVaultA": "85jp2cx4GAKc259hDEuQFcAdW5QAYrtKUJGz6yYAE4DS",
+  "poolVaultB": "EviwueEEqb4qi8exDFdpv3Jiwu5Uih87wU7QGHTCxJUu",
+  "poolObservation": "CrEBxcgw7Pp1AsJfiWCm31z22WeEj1Wbx1dEs4wrdJvx",
+  "poolTickSpacing": 10,
+  "poolPrice": 1,
+  "manualPosition": {
+    "nftMint": "8oq7VcqJdoAd5duaxgGS46WbPtvLzhwoY75evSGcBvg7",
+    "tickLower": -1050,
+    "tickUpper": 950,
+    "lowPrice": 0.9,
+    "highPrice": 1.1
+  },
+  "legacyVault": "14H4ZHxveEeErXsmKdNWP8PeCpExrt93BWsXG1AyW7Di",
+  "legacyBaseMint": "HKdLn9Ka18LasyvH7bkqwecmyaju2jLCP5HEpiscxVFe",
+  "quoteMint": "EQcH7G8s5qZ8zmch86odjYoTa4GnW5TgQtisMMXg9AsL",
+  "quoteVault": "AfdSZJ6GQBX93VdkFtwcQqcBGNJsCYYJfx7w1aQhRCmP",
+  "firstSwap": {
+    "amountIn": "2500000000",
+    "expected": "2469976591",
+    "got": "2469976591",
+    "priceBefore": 1,
+    "priceAfter": 0.9771023564435437
+  },
+  "vaultPosition": {
+    "nftMint": "6FZfYsVGbiwZEduXHjEoZ4XmPN5ncsH7LqsocnYUYBv5",
+    "tickLower": -490,
+    "tickUpper": 510,
+    "lowPrice": 0.9521834623896238,
+    "highPrice": 1.0523202100421225,
+    "deposited0": "1208784675",
+    "deposited1": "1293622792"
+  },
+  "lastFees": {
+    "token0": "0",
+    "token1": "0"
+  },
+  "closedPositions": [
+    {
+      "nftMint": "5dNBzCiAyvB9PpAtb2ooE7USWpCbJZ2GKNHvQHL37BrZ",
+      "tickLower": -740,
+      "tickUpper": 260,
+      "lowPrice": 0.9286751297038627,
+      "highPrice": 1.026339614320016,
+      "deposited0": "2433604768",
+      "deposited1": "2457626709",
+      "returned0": "2424393650",
+      "returned1": "2466627739"
+    },
+    {
+      "nftMint": "FYUnsGdgdVEeALF2PDX84VrKVgZYYgeLRhKXMU4WsJpy",
+      "tickLower": -740,
+      "tickUpper": 260,
+      "lowPrice": 0.9286751297038627,
+      "highPrice": 1.026339614320016,
+      "deposited0": "2424505141",
+      "deposited1": "2466741172",
+      "returned0": "2424505140",
+      "returned1": "2466741171"
+    },
+    {
+      "nftMint": "7FYAYW5edB4BnHz8e8e5bPD7SD88FT7gUNkJuzpMZ62p",
+      "tickLower": -740,
+      "tickUpper": 260,
+      "lowPrice": 0.9286751297038627,
+      "highPrice": 1.026339614320016,
+      "deposited0": "2424505140",
+      "deposited1": "2466741171",
+      "returned0": "1148415993",
+      "returned1": "3730454934"
+    },
+    {
+      "nftMint": "6FZfYsVGbiwZEduXHjEoZ4XmPN5ncsH7LqsocnYUYBv5",
+      "tickLower": -490,
+      "tickUpper": 510,
+      "lowPrice": 0.9521834623896238,
+      "highPrice": 1.0523202100421225,
+      "deposited0": "1208784675",
+      "deposited1": "1293622792",
+      "returned0": "1208784674",
+      "returned1": "1293622791"
+    }
+  ]
+}

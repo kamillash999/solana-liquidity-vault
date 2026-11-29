@@ -9,15 +9,15 @@ import {
 import {
   ASSOCIATED_TOKEN_PROGRAM_ID, TOKEN_PROGRAM_ID, getAccount, getAssociatedTokenAddressSync, getMint,
 } from "@solana/spl-token";
-import idl from "../../target/idl/liquidity_vault.json";
-import deployed from "../../deployed/devnet.json";
-import { userCardPda, vaultPdas } from "../../scripts/pda";
+import idl from "./idl.json";
+import deployed from "./devnet.json";
+import { userCardPda, vaultPdas } from "./shared/pda";
 import {
   CLMM_PROGRAM_ID, MEMO_PROGRAM_ID, TOKEN_2022_PROGRAM_ID, bitmapExtensionPda,
   fetchPersonalPosition, fetchPool, liquidityForAmounts, priceToTick, swapTickArrays,
   tickArrayStart, tickToPrice,
-} from "../../scripts/raydium";
-import { bitmapRemaining, manageAccounts } from "../../scripts/position-accounts";
+} from "./shared/raydium";
+import { bitmapRemaining, manageAccounts } from "./shared/position-accounts";
 
 export const D: any = deployed;
 export const PROGRAM_ID = new PublicKey(D.programId ?? (idl as any).address);
