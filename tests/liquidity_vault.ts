@@ -126,4 +126,60 @@ describe("Liquidity Vault", () => {
       expect(e.toString()).to.match(/ZeroAmount/);
     }
   });
+
+  // ---------------- Неделя 10 ----------------
+  const withdraw = (u: Keypair, sh: number) =>
+    program.methods
+      .withdraw(new anchor.BN(sh))
+      .accountsPartial({
+        user: u.publicKey,
+        vault: p.vault,
+        vaultAuthority: p.vaultAuthority,
+        userCard: userCardPda(program.programId, p.vault, u.publicKey),
+        baseVault: p.baseVault,
+        shareMint: p.shareMint,
+        userBaseAccount: ata(u.publicKey, baseMint),
+        userShareAccount: ata(u.publicKey, p.shareMint),
+        tokenProgram: TOKEN_PROGRAM_ID,
+      })
+      .signers([u])
+      .rpc();
+  const base = async (u: Keypair) => Number((await getAccount(conn, ata(u.publicKey, baseMint))).amount);
+
+  it("W10: Alice выводит всё и получает свои 1000 + доход 100", async () => {
+    const before = await base(alice);
+    await withdraw(alice, 1_000 * D); // в vault 1210, share 1100 → 1000/1100*1210 = 1100
+    expect((await base(alice)) - before).to.eq(1_100 * D);
+    expect(await shares(alice)).to.eq(0);
+  });
+
+  it("W10: Bob выводит половину своих share", async () => {
+    const before = await base(bob);
+    await withdraw(bob, 50 * D);
+    expect((await base(bob)) - before).to.eq(55 * D);
+    const card: any = await program.account.userCard.fetch(userCardPda(program.programId, p.vault, bob.publicKey));
+    expect(card.deposited.toNumber()).to.eq(55 * D);
+  });
+
+  it("W10: нельзя вывести больше своих share", async () => {
+    try {
+      await withdraw(bob, 1_000 * D);
+      expect.fail("должна быть ошибка");
+    } catch (e: any) {
+      expect(e.toString()).to.match(/InsufficientShares/);
+    }
+  });
+
+  it("W10: админ не может забрать токены из хранилища своей подписью", async () => {
+    const { createTransferInstruction } = await import("@solana/spl-token");
+    const adminAta = await getOrCreateAssociatedTokenAccount(conn, admin, baseMint, admin.publicKey);
+    const ix = createTransferInstruction(p.baseVault, adminAta.address, admin.publicKey, 1);
+    try {
+      await provider.sendAndConfirm(new anchor.web3.Transaction().add(ix));
+      expect.fail("должна быть ошибка");
+    } catch (e: any) {
+      // Token Program: OwnerMismatch (0x4) — authority хранилища PDA, а не админ
+      expect(e.toString()).to.match(/0x4|owner|failed/i);
+    }
+  });
 });

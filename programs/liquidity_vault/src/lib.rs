@@ -2,6 +2,7 @@
 //!
 //! Неделя 8: каркас — настройки vault, share-токен, хранилище, карточка пользователя.
 //! Неделя 9: депозит и share-токены.
+//! Неделя 10: CPI и вывод.
 use anchor_lang::prelude::*;
 
 pub mod constants;
@@ -32,5 +33,10 @@ pub mod liquidity_vault {
     /// Неделя 9: внести base-токены и получить share-токены
     pub fn deposit(ctx: Context<Deposit>, amount: u64) -> Result<()> {
         instructions::deposit::handler(ctx, amount)
+    }
+
+    /// Неделя 10: вернуть share-токены и забрать свою долю base
+    pub fn withdraw(ctx: Context<Withdraw>, shares: u64) -> Result<()> {
+        instructions::withdraw::handler(ctx, shares)
     }
 }

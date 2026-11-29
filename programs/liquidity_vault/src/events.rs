@@ -23,3 +23,11 @@ pub struct Deposited {
     pub total_assets_after: u64,
     pub total_shares_after: u64,
 }
+
+#[event]
+pub struct Withdrawn {
+    pub vault: Pubkey,
+    pub user: Pubkey,
+    pub shares: u64,
+    pub amount: u64,
+}

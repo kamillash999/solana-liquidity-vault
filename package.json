@@ -8,6 +8,7 @@
     "w8:card": "tsx scripts/08-open-user-card.ts",
     "w9:deposit": "tsx scripts/09-deposit.ts",
     "w9:zero": "AMOUNT=0 tsx scripts/09-deposit.ts",
+    "w10:withdraw": "tsx scripts/10-withdraw.ts",
     "status": "tsx scripts/status.ts"
   },
   "dependencies": {

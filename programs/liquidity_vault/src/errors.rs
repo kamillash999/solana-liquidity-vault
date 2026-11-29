@@ -10,4 +10,6 @@ pub enum VaultError {
     ZeroAmount,
     #[msg("Сумма слишком мала: получилось 0 share-токенов")]
     ZeroShares,
+    #[msg("Недостаточно share-токенов")]
+    InsufficientShares,
 }
