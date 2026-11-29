@@ -13,3 +13,13 @@ pub struct UserCardOpened {
     pub vault: Pubkey,
     pub owner: Pubkey,
 }
+
+#[event]
+pub struct Deposited {
+    pub vault: Pubkey,
+    pub user: Pubkey,
+    pub amount: u64,
+    pub shares: u64,
+    pub total_assets_after: u64,
+    pub total_shares_after: u64,
+}

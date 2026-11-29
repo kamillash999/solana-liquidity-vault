@@ -6,6 +6,8 @@
     "w8:mint": "tsx scripts/08-create-test-mint.ts",
     "w8:init": "tsx scripts/08-init-vault.ts",
     "w8:card": "tsx scripts/08-open-user-card.ts",
+    "w9:deposit": "tsx scripts/09-deposit.ts",
+    "w9:zero": "AMOUNT=0 tsx scripts/09-deposit.ts",
     "status": "tsx scripts/status.ts"
   },
   "dependencies": {

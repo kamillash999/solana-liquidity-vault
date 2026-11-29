@@ -6,4 +6,8 @@ pub enum VaultError {
     Unauthorized,
     #[msg("Арифметическое переполнение")]
     MathOverflow,
+    #[msg("Сумма должна быть больше нуля")]
+    ZeroAmount,
+    #[msg("Сумма слишком мала: получилось 0 share-токенов")]
+    ZeroShares,
 }

@@ -29,6 +29,27 @@ describe("Liquidity Vault", () => {
   let p: ReturnType<typeof vaultPdas>;
 
   const ata = (owner: PublicKey, mint: PublicKey) => getAssociatedTokenAddressSync(mint, owner, true);
+  const D = 1_000_000; // 6 decimals
+
+  const deposit = (u: Keypair, amount: number) =>
+    program.methods
+      .deposit(new anchor.BN(amount))
+      .accountsPartial({
+        user: u.publicKey,
+        vault: p.vault,
+        vaultAuthority: p.vaultAuthority,
+        userCard: userCardPda(program.programId, p.vault, u.publicKey),
+        baseVault: p.baseVault,
+        shareMint: p.shareMint,
+        userBaseAccount: ata(u.publicKey, baseMint),
+        userShareAccount: ata(u.publicKey, p.shareMint),
+        tokenProgram: TOKEN_PROGRAM_ID,
+        associatedTokenProgram: ASSOCIATED_TOKEN_PROGRAM_ID,
+        systemProgram: SystemProgram.programId,
+      })
+      .signers([u])
+      .rpc();
+  const shares = async (u: Keypair) => Number((await getAccount(conn, ata(u.publicKey, p.shareMint))).amount);
 
   before(async () => {
     for (const u of [alice, bob]) {
@@ -80,5 +101,29 @@ describe("Liquidity Vault", () => {
     }
     const v: any = await program.account.vault.fetch(p.vault);
     expect(v.usersCount.toNumber()).to.eq(2);
+  });
+
+  // ---------------- Неделя 9 ----------------
+  it("W9: первый вкладчик получает share 1:1", async () => {
+    await deposit(alice, 1_000 * D);
+    expect(await shares(alice)).to.eq(1_000 * D);
+  });
+
+  it("W9: поздний вкладчик получает меньше share, если vault заработал (пример из методички)", async () => {
+    // имитируем доход vault: +100 токенов прямо в хранилище
+    await mintTo(conn, admin, baseMint, p.baseVault, admin, 100 * D);
+    await deposit(bob, 110 * D); // 110 / 1100 * 1000 = 100
+    expect(await shares(bob)).to.eq(100 * D);
+    const card: any = await program.account.userCard.fetch(userCardPda(program.programId, p.vault, bob.publicKey));
+    expect(card.deposited.toNumber()).to.eq(110 * D);
+  });
+
+  it("W9: внести ноль нельзя", async () => {
+    try {
+      await deposit(alice, 0);
+      expect.fail("должна быть ошибка");
+    } catch (e: any) {
+      expect(e.toString()).to.match(/ZeroAmount/);
+    }
   });
 });
