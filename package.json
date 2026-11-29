@@ -9,12 +9,19 @@
     "w9:deposit": "tsx scripts/09-deposit.ts",
     "w9:zero": "AMOUNT=0 tsx scripts/09-deposit.ts",
     "w10:withdraw": "tsx scripts/10-withdraw.ts",
-    "status": "tsx scripts/status.ts"
+    "status": "tsx scripts/status.ts",
+    "w11:tokens": "tsx scripts/11-create-tokens.ts",
+    "w11:pool": "tsx scripts/11-create-pool.ts",
+    "w11:position": "tsx scripts/11-open-position.ts",
+    "w11:info": "tsx scripts/11-pool-info.ts"
   },
   "dependencies": {
     "@anchor-lang/core": "^1.0.2",
     "@solana/spl-token": "^0.4.9",
-    "@solana/web3.js": "^1.98.0"
+    "@solana/web3.js": "^1.98.0",
+    "@raydium-io/raydium-sdk-v2": "latest",
+    "bn.js": "^5.2.1",
+    "decimal.js": "^10.4.3"
   },
   "devDependencies": {
     "@types/chai": "^4.3.0",
@@ -24,6 +31,7 @@
     "mocha": "^9.0.3",
     "ts-mocha": "^10.0.0",
     "tsx": "^4.19.2",
-    "typescript": "^5.6.3"
+    "typescript": "^5.6.3",
+    "@types/bn.js": "^5.1.5"
   }
 }

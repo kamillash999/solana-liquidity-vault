@@ -12,6 +12,7 @@ Vault — программа на Solana, которая принимает то
 | 8 | Каркас vault · РК1 | [отчёт](weeks/08-vault-skeleton/REPORT.md) |
 | 9 | Депозит и share-токены | [отчёт](weeks/09-deposit-shares/REPORT.md) |
 | 10 | CPI и вывод | [отчёт](weeks/10-cpi-withdraw/REPORT.md) |
+| 11 | AMM и концентрированная ликвидность | [отчёт](weeks/11-amm-clmm/REPORT.md) |
 
 ## Инструкции программы
 | Инструкция | Кто вызывает | Что делает | Неделя |
@@ -26,6 +27,7 @@ Vault — программа на Solana, которая принимает то
 |---|---|
 | Программа | {{program}} |
 | Vault (недели 8–10) | {{w8_vault}} |
+| CLMM-пул Raydium | {{pool}} |
 
 ## Как запустить
 ```bash
