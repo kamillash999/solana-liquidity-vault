@@ -20,7 +20,8 @@
     "w13:open": "tsx scripts/13-open-position.ts",
     "w13:trade": "tsx scripts/13-trade.ts",
     "w13:collect": "tsx scripts/13-collect-fees.ts",
-    "w13:close": "tsx scripts/13-close-position.ts"
+    "w13:close": "tsx scripts/13-close-position.ts",
+    "fill": "tsx scripts/fill-reports.ts"
   },
   "dependencies": {
     "@anchor-lang/core": "^1.0.2",
