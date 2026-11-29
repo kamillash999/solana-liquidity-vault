@@ -74,7 +74,7 @@ export default function App() {
     <div className="page">
       <header>
         <div>
-          <h1>💧 Liquidity Vault</h1>
+          <h1>Liquidity Vault</h1>
           <p className="muted">Solana devnet · общий котёл, share-токены и стратегия в Raydium CLMM</p>
         </div>
         <WalletMultiButton />

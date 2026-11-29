@@ -17,15 +17,15 @@
 ## Адреса (devnet)
 | Что | Ссылка |
 |---|---|
-| tokenA (mint0) | {{tokenA}} |
-| tokenB (mint1) | {{tokenB}} |
-| CLMM-пул | {{pool}} |
-| NFT моей позиции | {{manual_nft}} |
-| Транзакция создания пула | {{tx_create_pool}} |
-| Транзакция открытия позиции | {{tx_manual_position}} |
+| tokenA (mint0) | [`AFV9fN…y4N5`](https://explorer.solana.com/address/AFV9fNrqAKErQpgoHs91VM9mNEk1WLqd6mYnv6Wjy4N5?cluster=devnet) |
+| tokenB (mint1) | [`EQcH7G…9AsL`](https://explorer.solana.com/address/EQcH7G8s5qZ8zmch86odjYoTa4GnW5TgQtisMMXg9AsL?cluster=devnet) |
+| CLMM-пул | [`ELxQ5S…PfXU`](https://explorer.solana.com/address/ELxQ5S6EZMw2GkSfCCwgGN31k6BpP3uA4qft9RgePfXU?cluster=devnet) |
+| NFT моей позиции | [`8oq7Vc…Bvg7`](https://explorer.solana.com/address/8oq7VcqJdoAd5duaxgGS46WbPtvLzhwoY75evSGcBvg7?cluster=devnet) |
+| Транзакция создания пула | [S5B7Jy…bRqi](https://explorer.solana.com/tx/S5B7JyK1T51CvvLXnHwqXyhLLKaPGvxne2BYeW4bJipqF8AhbRx326LwKTZGDt62v7kW5XwocmmCRp4TGAGbRqi?cluster=devnet) |
+| Транзакция открытия позиции | [4YBP9f…BhDh](https://explorer.solana.com/tx/4YBP9fDyWziS9kvtLeyGC9YsdRHgkGdmEKdLNJ9bhp4f9s7ndi4xEgVFDcSbgGSDn9KYANaEuxWRC4Hv8RhQBhDh?cluster=devnet) |
 
-- **Текущая цена пула:** {{pool_price}} tokenB за 1 tokenA
-- **Выбранный диапазон:** {{manual_range}}
+- **Текущая цена пула:** 1.000000 tokenB за 1 tokenA
+- **Выбранный диапазон:** 0.9000 – 1.1000 tokenB за 1 tokenA (ticks -1050 … 950), то есть ±10%
 
 **Почему такой диапазон.** По правилу из методички: беру текущую цену и отступаю вверх и вниз на обычное колебание, 5–10%. Я взяла ±10%. Пара учебная, цену двигаю только я, и широкий коридор реже выходит из диапазона, поэтому позицию не придётся часто переставлять. Узкий диапазон (например ±1%) заработал бы больше комиссий на те же деньги, но цена чаще выходила бы за границы.
 

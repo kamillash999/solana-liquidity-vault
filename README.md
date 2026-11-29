@@ -1,6 +1,6 @@
-# 💧 Liquidity Vault на Solana
+# Liquidity Vault на Solana
 
-Курсовой проект, недели 8–15. Автор: **Шайкенова Камилла**.
+Мой стартап-проект на Solana: что я сделала по неделям 8–15.
 
 Vault — программа на Solana, которая принимает токены пользователей в общий «котёл» и выдаёт взамен **share-токены** — квитанцию о доле. Собранными средствами управляет администратор: меняет токены на Raydium и размещает их в CLMM-пуле в выбранном диапазоне цен, где они зарабатывают комиссии. Когда пользователь выходит, он сжигает share и забирает свою долю. Токенами распоряжается только программа (через PDA), поэтому админ не может забрать их себе.
 
@@ -32,10 +32,10 @@ Vault — программа на Solana, которая принимает то
 ## Адреса в devnet
 | Что | Ссылка |
 |---|---|
-| Программа | {{program}} |
-| Vault (недели 8–10) | {{w8_vault}} |
-| CLMM-пул Raydium | {{pool}} |
-| Второе хранилище vault | {{quote_vault}} |
+| Программа | [`Cvve5k…2bws`](https://explorer.solana.com/address/Cvve5kVMmgscBkfXZWUj41eTnXkgnZaFADGRcHkE2bws?cluster=devnet) |
+| Vault (недели 8–10) | [`14H4ZH…W7Di`](https://explorer.solana.com/address/14H4ZHxveEeErXsmKdNWP8PeCpExrt93BWsXG1AyW7Di?cluster=devnet) |
+| CLMM-пул Raydium | [`ELxQ5S…PfXU`](https://explorer.solana.com/address/ELxQ5S6EZMw2GkSfCCwgGN31k6BpP3uA4qft9RgePfXU?cluster=devnet) |
+| Второе хранилище vault | [`AfdSZJ…RCmP`](https://explorer.solana.com/address/AfdSZJ6GQBX93VdkFtwcQqcBGNJsCYYJfx7w1aQhRCmP?cluster=devnet) |
 | Веб-интерфейс | {{app_url}} |
 
 ## Как запустить
@@ -48,10 +48,8 @@ bash scripts/devnet-all.sh   # весь сценарий недель 8–13 + �
 cd app && npm install && npm run dev
 ```
 
-## Кто что сделал
-| Участник | Вклад |
-|---|---|
-| Шайкенова Камилла | программа на Anchor (все инструкции), вызовы Raydium CLMM, скрипты devnet, тесты, веб-интерфейс, отчёты |
+## Что я сделала
+Программу на Anchor (все инструкции), вызовы Raydium CLMM, скрипты для devnet, тесты, веб-интерфейс и отчёты по неделям.
 
 ## Безопасность
 Ключей и seed-фраз в репозитории нет (`.gitignore`). Работаю только в localnet и devnet.

@@ -42,14 +42,14 @@ Vault  PDA ["vault", base_mint]            owner: моя программа
 ## Ссылки в Explorer (devnet)
 | Что | Ссылка |
 |---|---|
-| Программа | {{program}} |
-| Vault (настройки) | {{w8_vault}} |
-| vault_authority | {{w8_authority}} |
-| Share mint | {{w8_share_mint}} |
-| Хранилище (base_vault) | {{w8_base_vault}} |
-| Моя карточка | {{w8_card}} |
-| Транзакция initialize_vault | {{tx_initialize_vault}} |
-| Транзакция open_user_card | {{tx_open_user_card}} |
+| Программа | [`Cvve5k…2bws`](https://explorer.solana.com/address/Cvve5kVMmgscBkfXZWUj41eTnXkgnZaFADGRcHkE2bws?cluster=devnet) |
+| Vault (настройки) | [`14H4ZH…W7Di`](https://explorer.solana.com/address/14H4ZHxveEeErXsmKdNWP8PeCpExrt93BWsXG1AyW7Di?cluster=devnet) |
+| vault_authority | [`GWoWjP…sMrQ`](https://explorer.solana.com/address/GWoWjPkviaaFJdrzqeS6XxVEGfxxGHTNy4YiefLVsMrQ?cluster=devnet) |
+| Share mint | [`2HUQZJ…uY17`](https://explorer.solana.com/address/2HUQZJuMkgUJDqeKMxrRvzpgGcfxfBWm1DriTvhhuY17?cluster=devnet) |
+| Хранилище (base_vault) | [`Ch3F3i…CTXv`](https://explorer.solana.com/address/Ch3F3iVst4XMc9tR4jk9eKS3aNKswGKr1Kc18F5fCTXv?cluster=devnet) |
+| Моя карточка | [`FsBLRf…z7Bh`](https://explorer.solana.com/address/FsBLRfSUNohwBGkBUk4aAtN1k696RjxnEHL31dCGz7Bh?cluster=devnet) |
+| Транзакция initialize_vault | [2Pv6Qq…2nie](https://explorer.solana.com/tx/2Pv6QqRHb8HFDPGhepw2mCa5GsWmtN4ZpaD2FTPGozfCcFkWtNb7LHwLVyc9vLtptNjhg44rvspZeiMBp15b2nie?cluster=devnet) |
+| Транзакция open_user_card | [9TebdF…iatG](https://explorer.solana.com/tx/9TebdFmX7R5E2w4Ae4FnypW6ze2ZBf4DphQj3f3xJbUkfoxECKhaJhDHLUVHr4PyroerhAfXATfiXue3i4diatG?cluster=devnet) |
 
 Код: [`initialize_vault.rs`](../../programs/liquidity_vault/src/instructions/initialize_vault.rs), [`open_user_card.rs`](../../programs/liquidity_vault/src/instructions/open_user_card.rs), [`state.rs`](../../programs/liquidity_vault/src/state.rs).
 

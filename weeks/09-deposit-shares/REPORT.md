@@ -23,7 +23,7 @@
 ## Ссылки (devnet)
 | Что | Ссылка |
 |---|---|
-| Транзакция депозита | {{tx_deposit}} |
+| Транзакция депозита | [4je4we…5wsr](https://explorer.solana.com/tx/4je4weXNbL8iRASW9xcAShY68rLXtkGXnwYG2ay2gtfswkHhukfWubgm4WWHPqHG6j5g3gdMgCEPfz9sscex5wsr?cluster=devnet) |
 | Попытка внести 0 | ошибка `ZeroAmount` (транзакция не проходит симуляцию) |
 
 ## Проверьте себя

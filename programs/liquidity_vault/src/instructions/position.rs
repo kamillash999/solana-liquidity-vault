@@ -100,7 +100,7 @@ pub struct OpenPosition<'info> {
 
 #[allow(clippy::too_many_arguments)]
 pub fn open_handler<'info>(
-    ctx: Context<'_, '_, '_, 'info, OpenPosition<'info>>,
+    ctx: Context<'info, OpenPosition<'info>>,
     tick_lower: i32,
     tick_upper: i32,
     tick_array_lower_start: i32,
@@ -363,7 +363,7 @@ fn position_liquidity(a: &ManagePosition) -> Result<u128> {
     Ok(p.liquidity)
 }
 
-pub fn collect_handler<'info>(ctx: Context<'_, '_, '_, 'info, ManagePosition<'info>>) -> Result<()> {
+pub fn collect_handler<'info>(ctx: Context<'info, ManagePosition<'info>>) -> Result<()> {
     let a = &ctx.accounts;
     check_vault_accounts(&a.vault, &a.vault_token_0.key(), &a.vault_token_1.key())?;
     position_liquidity(a)?;
@@ -386,7 +386,7 @@ pub fn collect_handler<'info>(ctx: Context<'_, '_, '_, 'info, ManagePosition<'in
 }
 
 pub fn close_handler<'info>(
-    ctx: Context<'_, '_, '_, 'info, ManagePosition<'info>>,
+    ctx: Context<'info, ManagePosition<'info>>,
     amount_0_min: u64,
     amount_1_min: u64,
 ) -> Result<()> {

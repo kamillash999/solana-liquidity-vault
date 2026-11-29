@@ -30,14 +30,14 @@ Vault сам становится провайдером ликвидности:
 ## Результаты (devnet)
 | Что | Значение / ссылка |
 |---|---|
-| Выбранный диапазон | {{vault_range}} |
-| Открытие позиции | {{tx_open_position}} |
-| Сбор комиссий | {{tx_collect}} |
-| Комиссий заработано | {{fees}} |
-| Закрытие позиции | {{tx_close}} |
-| Вернулось при закрытии | {{returned}} |
-| Сдвиг цены за диапазон (трейдер) | {{tx_push}} |
-| Новая позиция после ребалансировки | {{tx_rebalance_open}} |
+| Выбранный диапазон | 0.9287 – 1.0263 tokenB за 1 tokenA (ticks -740 … 260) |
+| Открытие позиции | [4hiFFm…JLpm](https://explorer.solana.com/tx/4hiFFmnuF2xxQuPJyFncacZxZw8CmanS2cBxbdBAwvhXvkzRPixjYW3GD1P56D2Uy6peF2PKXzTbgFqNFfg1JLpm?cluster=devnet) |
+| Сбор комиссий | [3QBJzj…Qxbw](https://explorer.solana.com/tx/3QBJzjT34eop9ZWG87uCZEwkZ3dpxXpEfg6owdnYTZH5baq33E1HhQQVF4M5Z9EBQ6oKPwsp6WcmLbXtJHJQxbw?cluster=devnet) |
+| Комиссий заработано | token0 = 0, token1 = 0 (в минимальных единицах: 0 / 0) |
+| Закрытие позиции | [5Vrs37…2rHS](https://explorer.solana.com/tx/5Vrs37hsc3qq4z5yjL3aQkcc64riutJVYgzt7QJ3TMHASwnirSkns6MfWtBBQnd9mnXZH4pboLqUj9aSf9Ws2rHS?cluster=devnet) |
+| Вернулось при закрытии | token0 = 2 424,394, token1 = 2 466,628 |
+| Сдвиг цены за диапазон (трейдер) | [J8Gzbo…BVGe](https://explorer.solana.com/tx/J8GzbooodzVydTBVHQqyop2GHzN2dfTELCwnB1S3YPwjLeGdZfofqeXv5mEZTptp7bSZpauy8VFLTiQQ2oRBVGe?cluster=devnet) |
+| Новая позиция после ребалансировки | [pcTG4s…NLZG](https://explorer.solana.com/tx/pcTG4s49GwijyT3iRiJ4omJLCvb6Z99tCzrdLotsCFLfjzDNZvBS78qQrf1peRqqZAA4g2y87wJFp4sgufRNLZG?cluster=devnet) |
 
 **Почему ±5%.** По правилу из методички — текущая цена ± обычное колебание. Обычные обмены по 300 токенов двигают цену на доли процента, поэтому ±5% держит позицию в диапазоне. Комиссий при этом получается больше, чем у моей ручной позиции ±10% из недели 11.
 

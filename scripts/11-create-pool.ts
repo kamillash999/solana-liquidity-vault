@@ -4,7 +4,7 @@ import { Decimal } from "decimal.js";
 import { PublicKey } from "@solana/web3.js";
 import { TOKEN_PROGRAM_ID } from "@solana/spl-token";
 import { connection, explorerAddr, loadKeypair, pk, readDeployed, run, saveDeployed, explorerTx } from "./common";
-import { CLMM_PROGRAM_ID, fetchPool, initSdk, txVersion } from "./raydium";
+import { CLMM_PROGRAM_ID, fetchPool, initSdk, poolPda, txVersion } from "./raydium";
 
 run(async () => {
   const conn = connection();
@@ -23,6 +23,19 @@ run(async () => {
   const cfg = configs.find((c: any) => c.tickSpacing === 10) ?? configs[0];
   console.log(`AMM config: ${cfg.id}  tickSpacing=${cfg.tickSpacing}  fee=${cfg.tradeFeeRate / 10_000}%`);
 
+  // если пул из этих токенов с этим конфигом уже создан — не создаём второй раз
+  const existing = poolPda(new PublicKey(cfg.id), pk(d.tokenA, "tokenA"), pk(d.tokenB, "tokenB"));
+  if (await conn.getAccountInfo(existing)) {
+    const pool = await fetchPool(conn, existing);
+    saveDeployed({
+      pool: existing.toBase58(), poolAmmConfig: pool.ammConfig.toBase58(), poolVaultA: pool.vaultA.toBase58(),
+      poolVaultB: pool.vaultB.toBase58(), poolObservation: pool.observation.toBase58(),
+      poolTickSpacing: pool.tickSpacing, poolPrice: pool.price,
+    });
+    console.log("Пул уже создан:", explorerAddr(existing), "цена", pool.price);
+    return;
+  }
+
   const { execute, extInfo } = await raydium.clmm.createPool({
     programId: CLMM_PROGRAM_ID,
     mint1: mint(pk(d.tokenA, "tokenA").toBase58()) as any,
@@ -33,7 +46,8 @@ run(async () => {
   });
   const { txId } = await execute({ sendAndConfirm: true });
   const poolId: string =
-    (extInfo as any).address?.id?.toString() ?? (extInfo as any).mockPoolInfo?.id?.toString();
+    (extInfo as any).address?.id?.toString() ??
+    poolPda(new PublicKey(cfg.id), pk(d.tokenA, "tokenA"), pk(d.tokenB, "tokenB")).toBase58();
 
   const pool = await fetchPool(conn, new PublicKey(poolId));
   saveDeployed({

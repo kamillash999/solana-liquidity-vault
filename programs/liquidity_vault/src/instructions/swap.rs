@@ -67,7 +67,7 @@ pub struct VaultSwap<'info> {
 }
 
 pub fn handler<'info>(
-    ctx: Context<'_, '_, '_, 'info, VaultSwap<'info>>,
+    ctx: Context<'info, VaultSwap<'info>>,
     amount_in: u64,
     minimum_amount_out: u64,
     base_to_quote: bool,

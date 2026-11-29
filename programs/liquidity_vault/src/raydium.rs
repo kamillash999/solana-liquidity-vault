@@ -7,10 +7,10 @@
 use anchor_lang::prelude::*;
 use anchor_lang::solana_program::instruction::{AccountMeta, Instruction};
 
-/// Raydium CLMM в devnet: devi51mZmdwUJGU9hjN27vEz64Gps7uUefqxg27EAtH
+/// Raydium CLMM в devnet: DRayAUgENGQBKVaX8owNhgzkEDyoHTGVEGHVJT1E9pfH
 pub const CLMM_PROGRAM_ID: Pubkey = Pubkey::new_from_array([
-    9, 99, 202, 205, 47, 32, 79, 32, 7, 146, 136, 105, 77, 68, 198, 230, 121, 121, 129, 115, 3,
-    116, 111, 8, 179, 42, 160, 206, 209, 251, 39, 42,
+    184, 152, 151, 52, 252, 179, 140, 145, 104, 216, 83, 199, 83, 182, 184, 164, 54, 16, 205, 211,
+    37, 175, 187, 199, 47, 212, 21, 54, 219, 205, 194, 88,
 ]);
 
 // sha256("global:swap_v2")[..8] и т.д. — проверено тестом ниже
@@ -158,6 +158,6 @@ mod tests {
 
     #[test]
     fn clmm_id_is_devnet() {
-        assert_eq!(CLMM_PROGRAM_ID.to_string(), "devi51mZmdwUJGU9hjN27vEz64Gps7uUefqxg27EAtH");
+        assert_eq!(CLMM_PROGRAM_ID.to_string(), "DRayAUgENGQBKVaX8owNhgzkEDyoHTGVEGHVJT1E9pfH");
     }
 }

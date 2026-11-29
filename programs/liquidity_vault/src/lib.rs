@@ -17,7 +17,7 @@ pub mod state;
 
 use instructions::*;
 
-declare_id!("E1y2kSDPhHsKBBzpoAwoCSVscdQdKxYn3aHUteB253LA");
+declare_id!("Cvve5kVMmgscBkfXZWUj41eTnXkgnZaFADGRcHkE2bws");
 
 #[program]
 pub mod liquidity_vault {
@@ -50,7 +50,7 @@ pub mod liquidity_vault {
 
     /// Неделя 12: обмен через Raydium CLMM (только админ, подписывает PDA)
     pub fn swap<'info>(
-        ctx: Context<'_, '_, '_, 'info, VaultSwap<'info>>,
+        ctx: Context<'info, VaultSwap<'info>>,
         amount_in: u64,
         minimum_amount_out: u64,
         base_to_quote: bool,
@@ -61,7 +61,7 @@ pub mod liquidity_vault {
     /// Неделя 13: открыть позицию в CLMM-пуле от имени vault
     #[allow(clippy::too_many_arguments)]
     pub fn open_position<'info>(
-        ctx: Context<'_, '_, '_, 'info, OpenPosition<'info>>,
+        ctx: Context<'info, OpenPosition<'info>>,
         tick_lower_index: i32,
         tick_upper_index: i32,
         tick_array_lower_start_index: i32,
@@ -86,14 +86,14 @@ pub mod liquidity_vault {
 
     /// Неделя 13: забрать накопленные комиссии позиции
     pub fn collect_fees<'info>(
-        ctx: Context<'_, '_, '_, 'info, ManagePosition<'info>>,
+        ctx: Context<'info, ManagePosition<'info>>,
     ) -> Result<()> {
         instructions::position::collect_handler(ctx)
     }
 
     /// Неделя 13: вывести всю ликвидность и закрыть позицию
     pub fn close_position<'info>(
-        ctx: Context<'_, '_, '_, 'info, ManagePosition<'info>>,
+        ctx: Context<'info, ManagePosition<'info>>,
         amount_0_min: u64,
         amount_1_min: u64,
     ) -> Result<()> {

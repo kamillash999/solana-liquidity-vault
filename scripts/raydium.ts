@@ -4,14 +4,12 @@
 import {
   DEVNET_PROGRAM_ID,
   DEV_API_URLS,
-  PoolInfoLayout,
-  PositionInfoLayout,
   Raydium,
   TxVersion,
 } from "@raydium-io/raydium-sdk-v2";
 import { Connection, Keypair, PublicKey } from "@solana/web3.js";
 
-export const CLMM_PROGRAM_ID: PublicKey = DEVNET_PROGRAM_ID.CLMM_PROGRAM_ID; // devi51mZmdwUJGU9hjN27vEz64Gps7uUefqxg27EAtH
+export const CLMM_PROGRAM_ID: PublicKey = DEVNET_PROGRAM_ID.CLMM_PROGRAM_ID; // DRayAUgENGQBKVaX8owNhgzkEDyoHTGVEGHVJT1E9pfH
 export const MEMO_PROGRAM_ID = new PublicKey("MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr");
 export const TOKEN_2022_PROGRAM_ID = new PublicKey("TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb");
 export const METADATA_PROGRAM_ID = new PublicKey("metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s");
@@ -107,25 +105,40 @@ export function liquidityForAmounts(
 }
 
 // ---------------- чтение аккаунтов Raydium ----------------
+// Читаю аккаунты по смещениям из IDL Raydium (структуры packed, без выравнивания),
+// не завися от названий полей в SDK.
+const keyAt = (d: Buffer, o: number) => new PublicKey(d.subarray(o, o + 32));
+const u128At = (d: Buffer, o: number) => d.readBigUInt64LE(o) + (d.readBigUInt64LE(o + 8) << 64n);
+
+export function poolPda(ammConfig: PublicKey, mintA: PublicKey, mintB: PublicKey) {
+  return find([Buffer.from("pool"), ammConfig.toBuffer(), mintA.toBuffer(), mintB.toBuffer()]);
+}
+
 export async function fetchPool(connection: Connection, pool: PublicKey) {
   const info = await connection.getAccountInfo(pool);
   if (!info) throw new Error("Пул не найден: " + pool.toBase58());
-  const s: any = PoolInfoLayout.decode(info.data);
+  const d = info.data;
+  // PoolState: disc 8 | bump 1 | amm_config 9 | owner 41 | mint0 73 | mint1 105 | vault0 137 |
+  // vault1 169 | observation 201 | dec0 233 | dec1 234 | tick_spacing u16 235 | liquidity u128 237 |
+  // sqrt_price_x64 u128 253 | tick_current i32 269
+  const sqrtPriceX64 = u128At(d, 253);
+  const decA = d.readUInt8(233);
+  const decB = d.readUInt8(234);
   return {
     address: pool,
-    ammConfig: s.ammConfig as PublicKey,
-    mintA: s.mintA as PublicKey,
-    mintB: s.mintB as PublicKey,
-    vaultA: s.vaultA as PublicKey,
-    vaultB: s.vaultB as PublicKey,
-    observation: s.observationId as PublicKey,
-    decA: Number(s.mintDecimalsA),
-    decB: Number(s.mintDecimalsB),
-    tickSpacing: Number(s.tickSpacing),
-    tickCurrent: Number(s.tickCurrent),
-    sqrtPriceX64: BigInt(s.sqrtPriceX64.toString()),
-    liquidity: BigInt(s.liquidity.toString()),
-    price: sqrtPriceX64ToPrice(BigInt(s.sqrtPriceX64.toString()), Number(s.mintDecimalsA), Number(s.mintDecimalsB)),
+    ammConfig: keyAt(d, 9),
+    mintA: keyAt(d, 73),
+    mintB: keyAt(d, 105),
+    vaultA: keyAt(d, 137),
+    vaultB: keyAt(d, 169),
+    observation: keyAt(d, 201),
+    decA,
+    decB,
+    tickSpacing: d.readUInt16LE(235),
+    tickCurrent: d.readInt32LE(269),
+    sqrtPriceX64,
+    liquidity: u128At(d, 237),
+    price: sqrtPriceX64ToPrice(sqrtPriceX64, decA, decB),
   };
 }
 export type PoolState = Awaited<ReturnType<typeof fetchPool>>;
@@ -133,13 +146,15 @@ export type PoolState = Awaited<ReturnType<typeof fetchPool>>;
 export async function fetchPersonalPosition(connection: Connection, nftMint: PublicKey) {
   const info = await connection.getAccountInfo(personalPositionPda(nftMint));
   if (!info) return null;
-  const p: any = PositionInfoLayout.decode(info.data);
+  const d = info.data;
+  // PersonalPositionState: disc 8 | bump 1 | nft_mint 9 | pool 41 | tick_lower 73 | tick_upper 77 |
+  // liquidity 81 | fee_growth 97, 113 | fees_owed_0 129 | fees_owed_1 137
   return {
-    tickLower: Number(p.tickLower),
-    tickUpper: Number(p.tickUpper),
-    liquidity: BigInt(p.liquidity.toString()),
-    feesOwedA: BigInt(p.tokenFeesOwedA.toString()),
-    feesOwedB: BigInt(p.tokenFeesOwedB.toString()),
+    tickLower: d.readInt32LE(73),
+    tickUpper: d.readInt32LE(77),
+    liquidity: u128At(d, 81),
+    feesOwedA: d.readBigUInt64LE(129),
+    feesOwedB: d.readBigUInt64LE(137),
   };
 }
 

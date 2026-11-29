@@ -86,14 +86,29 @@ run(async () => {
 
   const before = await fetchPool(conn, poolPk);
   if (process.env.PUSH) {
-    const { sig } = await send(conn, t, [await swapIx(conn, t, poolPk, process.env.PUSH === "A", amount)]);
-    recordTx(`trader_push_${process.env.PUSH}`, sig);
+    // если в пуле не хватает ликвидности на всю сумму — пробуем меньше
+    let done = false;
+    for (const a of [amount, amount / 2n, amount / 4n, amount / 8n]) {
+      try {
+        const { sig } = await send(conn, t, [await swapIx(conn, t, poolPk, process.env.PUSH === "A", a)]);
+        recordTx(`trader_push_${process.env.PUSH}`, sig);
+        done = true;
+        break;
+      } catch (e: any) {
+        console.log(`  обмен ${a} не прошёл (${String(e.message ?? e).slice(0, 80)}), пробую меньше`);
+      }
+    }
+    if (!done) throw new Error("Не удалось сдвинуть цену");
   } else {
     const rounds = Number(process.env.ROUNDS ?? 6);
     for (let i = 0; i < rounds; i++) {
       const sellA = i % 2 === 0;
-      const { sig } = await send(conn, t, [await swapIx(conn, t, poolPk, sellA, amount)]);
-      console.log(`  обмен ${i + 1}/${rounds} (${sellA ? "A→B" : "B→A"}):`, explorerTx(sig));
+      try {
+        const { sig } = await send(conn, t, [await swapIx(conn, t, poolPk, sellA, amount)]);
+        console.log(`  обмен ${i + 1}/${rounds} (${sellA ? "A→B" : "B→A"}):`, explorerTx(sig));
+      } catch (e: any) {
+        console.log(`  обмен ${i + 1}/${rounds} пропущен: ${String(e.message ?? e).slice(0, 80)}`);
+      }
     }
   }
   const after = await fetchPool(conn, poolPk);

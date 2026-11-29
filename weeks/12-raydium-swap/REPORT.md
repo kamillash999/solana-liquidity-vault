@@ -19,12 +19,12 @@ Vault впервые работает с внешней биржей: сам м�
 ## Ссылки (devnet)
 | Что | Ссылка |
 |---|---|
-| init_strategy (привязка пула) | {{tx_init_strategy}} |
-| Второе хранилище (quote_vault) | {{quote_vault}} |
-| ✅ Успешный обмен | {{tx_swap_ok}} |
-| ❌ Обмен, отклонённый из-за slippage | {{tx_swap_fail}} |
+| init_strategy (привязка пула) | [2xQFgZ…4fwx](https://explorer.solana.com/tx/2xQFgZsdqFoCGBZ962RrMT7ZMTcpmtAXexDQVgA83r63uPnbEkhMCP5bUzEHNRFEBkTAD4btfS1VPbcwjg2P4fwx?cluster=devnet) |
+| Второе хранилище (quote_vault) | [`AfdSZJ…RCmP`](https://explorer.solana.com/address/AfdSZJ6GQBX93VdkFtwcQqcBGNJsCYYJfx7w1aQhRCmP?cluster=devnet) |
+| ✅ Успешный обмен | [uEfJ6X…vncg](https://explorer.solana.com/tx/uEfJ6XFf1YuUnqpDLJ23TpZ4BVkko5V5uJjBkZUcMDr7A2guoMuAK5EGqctH98PKcnp63RBFU24X3Ct4u3Svncg?cluster=devnet) |
+| ❌ Обмен, отклонённый из-за slippage | [5ssMKw…afpo](https://explorer.solana.com/tx/5ssMKwjbTq8qpctxci2rXGbsw4pF8vQNVVsyWmSQLsUz4EVMgUg6Z9yunNpKgTkjUa1nYy7i4Qz4NQ44LjUnafpo?cluster=devnet) |
 
-**Как изменилась цена пула после обмена:** {{swap_price_change}}
+**Как изменилась цена пула после обмена:** 1.000000 → 0.977102 (отдали 2 500 tokenA, ожидали 2 469,977, получили 2 469,977 tokenB)
 
 Когда vault продаёт tokenA в пул, в пуле становится больше A и меньше B, поэтому цена A падает (тик уменьшается). Обмен проходит по тикам, пока не наберётся нужная сумма.
 

@@ -17,14 +17,19 @@ anchor build
 anchor deploy --provider.cluster devnet
 
 step "Неделя 8"
-npm run -s w8:mint && npm run -s w8:init && npm run -s w8:card
+npm run -s w8:mint
+npm run -s w8:init
+npm run -s w8:card
 step "Неделя 9"
 AMOUNT=1000 npm run -s w9:deposit
 AMOUNT=0 npm run -s w9:deposit || echo "✔ депозит 0 отклонён (ZeroAmount)"
 step "Неделя 10"
 SHARES=200 npm run -s w10:withdraw
 step "Неделя 11"
-npm run -s w11:tokens && PRICE=1 npm run -s w11:pool && RANGE=10 AMOUNT_A=10000 npm run -s w11:position && npm run -s w11:info
+npm run -s w11:tokens
+PRICE=1 npm run -s w11:pool
+RANGE=10 AMOUNT_A=10000 npm run -s w11:position
+npm run -s w11:info
 step "Неделя 12"
 AMOUNT=5000 npm run -s w12:setup
 AMOUNT=2500 npm run -s w12:swap
@@ -36,7 +41,7 @@ npm run -s w13:collect
 npm run -s w13:close
 step "Неделя 13: ребалансировка"
 RANGE=5 npm run -s w13:open
-PUSH=B AMOUNT=20000 npm run -s w13:trade
+PUSH=B AMOUNT=4000 npm run -s w13:trade
 npm run -s w11:info
 npm run -s w13:close
 RANGE=5 npm run -s w13:open

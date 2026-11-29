@@ -21,7 +21,7 @@
 | 1 | Token Program: **Burn** | пользователь | share-токены сожжены |
 | 2 | Token Program: **Transfer** | PDA `vault_authority` (через seeds) | токены ушли из хранилища пользователю |
 
-Транзакция вывода: {{tx_withdraw}}
+Транзакция вывода: [vAhgsX…Kr7d](https://explorer.solana.com/tx/vAhgsXzhgGRaoNBXDThRLNg6YmQwthULdyJMtMKVJfH3yMcm8Db4sDeUs8fHdYvuPCkrSdwKrjB8Cxn9DFrKr7d?cluster=devnet)
 
 ## Проверьте себя
 **Что такое CPI и зачем он нужен?**
