@@ -19,6 +19,13 @@ pub struct Vault {
     pub users_count: u64,
     pub bump: u8,
     pub authority_bump: u8,
+    // ---- неделя 12: стратегия в Raydium CLMM ----
+    /// CLMM-пул, с которым работает vault (Pubkey::default(), пока не настроен)
+    pub pool: Pubkey,
+    /// Второй токен пула
+    pub quote_mint: Pubkey,
+    /// Хранилище второго токена, owner = vault_authority
+    pub quote_vault: Pubkey,
 }
 
 /// Карточка пользователя. Адрес = PDA(["user", vault, owner]),

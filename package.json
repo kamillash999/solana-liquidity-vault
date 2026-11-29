@@ -13,7 +13,10 @@
     "w11:tokens": "tsx scripts/11-create-tokens.ts",
     "w11:pool": "tsx scripts/11-create-pool.ts",
     "w11:position": "tsx scripts/11-open-position.ts",
-    "w11:info": "tsx scripts/11-pool-info.ts"
+    "w11:info": "tsx scripts/11-pool-info.ts",
+    "w12:setup": "tsx scripts/12-setup-vault.ts",
+    "w12:swap": "tsx scripts/12-swap.ts",
+    "w12:swap-fail": "FORCE_FAIL=1 tsx scripts/12-swap.ts"
   },
   "dependencies": {
     "@anchor-lang/core": "^1.0.2",

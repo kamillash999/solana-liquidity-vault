@@ -66,6 +66,9 @@ pub fn handler(ctx: Context<InitializeVault>) -> Result<()> {
     vault.users_count = 0;
     vault.bump = ctx.bumps.vault;
     vault.authority_bump = ctx.bumps.vault_authority;
+    vault.pool = Pubkey::default();
+    vault.quote_mint = Pubkey::default();
+    vault.quote_vault = Pubkey::default();
 
     emit!(VaultInitialized {
         vault: vault.key(),

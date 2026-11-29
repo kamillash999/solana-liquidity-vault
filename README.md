@@ -13,6 +13,7 @@ Vault — программа на Solana, которая принимает то
 | 9 | Депозит и share-токены | [отчёт](weeks/09-deposit-shares/REPORT.md) |
 | 10 | CPI и вывод | [отчёт](weeks/10-cpi-withdraw/REPORT.md) |
 | 11 | AMM и концентрированная ликвидность | [отчёт](weeks/11-amm-clmm/REPORT.md) |
+| 12 | Swap через Raydium | [отчёт](weeks/12-raydium-swap/REPORT.md) |
 
 ## Инструкции программы
 | Инструкция | Кто вызывает | Что делает | Неделя |
@@ -21,6 +22,8 @@ Vault — программа на Solana, которая принимает то
 | `open_user_card` | пользователь | открыть свою карточку | 8 |
 | `deposit(amount)` | пользователь | внести токены и получить share | 9 |
 | `withdraw(shares)` | пользователь | вернуть share и забрать свою долю | 10 |
+| `init_strategy` | админ | привязать пул Raydium, создать второе хранилище | 12 |
+| `swap(amount_in, min_out, base_to_quote)` | админ | обмен через Raydium CLMM | 12 |
 
 ## Адреса в devnet
 | Что | Ссылка |
@@ -28,6 +31,7 @@ Vault — программа на Solana, которая принимает то
 | Программа | {{program}} |
 | Vault (недели 8–10) | {{w8_vault}} |
 | CLMM-пул Raydium | {{pool}} |
+| Второе хранилище vault | {{quote_vault}} |
 
 ## Как запустить
 ```bash

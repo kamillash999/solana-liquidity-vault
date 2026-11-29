@@ -11,3 +11,5 @@ pub const SHARE_MINT_SEED: &[u8] = b"share_mint";
 pub const BASE_VAULT_SEED: &[u8] = b"base_vault";
 /// Карточка пользователя: PDA(["user", vault, owner])
 pub const USER_SEED: &[u8] = b"user";
+/// Хранилище второго токена пула: PDA(["quote_vault", vault])
+pub const QUOTE_VAULT_SEED: &[u8] = b"quote_vault";

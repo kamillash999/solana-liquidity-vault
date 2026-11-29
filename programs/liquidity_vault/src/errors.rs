@@ -12,4 +12,12 @@ pub enum VaultError {
     ZeroShares,
     #[msg("Недостаточно share-токенов")]
     InsufficientShares,
+    #[msg("Пул уже настроен для этого vault")]
+    StrategyAlreadySet,
+    #[msg("Второй токен пула не может совпадать с базовым")]
+    SameMint,
+    #[msg("Получено меньше минимума (slippage)")]
+    SlippageExceeded,
+    #[msg("Это не тот пул Raydium (владелец или токены не совпадают)")]
+    InvalidPool,
 }
