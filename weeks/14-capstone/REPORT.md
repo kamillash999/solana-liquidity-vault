@@ -26,9 +26,9 @@ React + Vite + Solana Wallet Adapter + Anchor. Интерфейс использ
 ## Ссылки
 | Что | Ссылка |
 |---|---|
-| Работающий интерфейс | {{app_url}} |
-| Депозит через интерфейс | {{tx_app_deposit}} |
-| Вывод через интерфейс | {{tx_app_withdraw}} |
+| Работающий интерфейс | https://solana-liquidity-vault-r3omx44ax-kamillash999.vercel.app |
+| Депозит через интерфейс | [p15fFM…AGqc](https://explorer.solana.com/tx/p15fFMkHE8f1GbZX5N7kRAJZ1aMZZFHLQeAdRHBbYNxPDKDhaRabWBPjbf6wAH4fskPoeBd4LWaSeZBQnThAGqc?cluster=devnet) |
+| Вывод через интерфейс | [4oN96v…cNjz](https://explorer.solana.com/tx/4oN96vp1N8tWbPcgeh6gGLCiWhfdEPoHUfDhfQTXHf7ZqFayVmiX5gADUCSdGJCn2YTZMRG5FeAtHh6DxyZwcNjz?cluster=devnet) |
 
 ## Чек-лист готовности
 - [x] Программа в devnet, адрес указан в README

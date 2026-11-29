@@ -117,5 +117,8 @@
       "returned0": "1208784674",
       "returned1": "1293622791"
     }
-  ]
+  ],
+  "appUrl": "https://solana-liquidity-vault-r3omx44ax-kamillash999.vercel.app",
+  "appDepositTx": "https://explorer.solana.com/tx/p15fFMkHE8f1GbZX5N7kRAJZ1aMZZFHLQeAdRHBbYNxPDKDhaRabWBPjbf6wAH4fskPoeBd4LWaSeZBQnThAGqc?cluster=devnet",
+  "appWithdrawTx": "https://explorer.solana.com/tx/4oN96vp1N8tWbPcgeh6gGLCiWhfdEPoHUfDhfQTXHf7ZqFayVmiX5gADUCSdGJCn2YTZMRG5FeAtHh6DxyZwcNjz?cluster=devnet"
 }

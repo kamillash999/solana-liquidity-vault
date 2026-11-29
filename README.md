@@ -36,7 +36,7 @@ Vault — программа на Solana, которая принимает то
 | Vault (недели 8–10) | [`14H4ZH…W7Di`](https://explorer.solana.com/address/14H4ZHxveEeErXsmKdNWP8PeCpExrt93BWsXG1AyW7Di?cluster=devnet) |
 | CLMM-пул Raydium | [`ELxQ5S…PfXU`](https://explorer.solana.com/address/ELxQ5S6EZMw2GkSfCCwgGN31k6BpP3uA4qft9RgePfXU?cluster=devnet) |
 | Второе хранилище vault | [`AfdSZJ…RCmP`](https://explorer.solana.com/address/AfdSZJ6GQBX93VdkFtwcQqcBGNJsCYYJfx7w1aQhRCmP?cluster=devnet) |
-| Веб-интерфейс | {{app_url}} |
+| Веб-интерфейс | https://solana-liquidity-vault-r3omx44ax-kamillash999.vercel.app |
 
 ## Как запустить
 Пошагово — в [HOW_TO_RUN.md](HOW_TO_RUN.md). Коротко:
