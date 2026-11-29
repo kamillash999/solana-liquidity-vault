@@ -1,0 +1,26 @@
+{
+  "name": "liquidity-vault",
+  "private": true,
+  "scripts": {
+    "test": "anchor test --provider.cluster localnet",
+    "w8:mint": "tsx scripts/08-create-test-mint.ts",
+    "w8:init": "tsx scripts/08-init-vault.ts",
+    "w8:card": "tsx scripts/08-open-user-card.ts",
+    "status": "tsx scripts/status.ts"
+  },
+  "dependencies": {
+    "@anchor-lang/core": "^1.0.2",
+    "@solana/spl-token": "^0.4.9",
+    "@solana/web3.js": "^1.98.0"
+  },
+  "devDependencies": {
+    "@types/chai": "^4.3.0",
+    "@types/mocha": "^9.0.0",
+    "@types/node": "^20.0.0",
+    "chai": "^4.3.4",
+    "mocha": "^9.0.3",
+    "ts-mocha": "^10.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}

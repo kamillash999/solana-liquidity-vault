@@ -1,0 +1,18 @@
+# зависимости и сборка
+node_modules/
+target/
+.anchor/
+test-ledger/
+dist/
+.next/
+*.tsbuildinfo
+
+# НИКОГДА не коммитим ключи и seed-фразы
+id.json
+*keypair*.json
+wallet*.json
+*.key
+.env
+.env.*
+!.env.example
+deployed/*.secret*
